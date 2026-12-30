@@ -74,7 +74,7 @@ section{padding:72px 0}
 .grade li{font:600 .72rem "Bricolage Grotesque";background:var(--paper);border-radius:999px;padding:3px 9px;color:var(--muted)}
 
 /* tool tiles */
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
 .tile{border-radius:20px;padding:24px 22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;border:1.5px solid var(--line);background:#fff;transition:transform .15s,border-color .15s}
 .tile:hover{transform:translateY(-4px);border-color:var(--ink)}
 .tile .ico{font-size:2rem}
@@ -224,6 +224,17 @@ a.bk:hover img{transform:rotate(-2deg) translateY(-5px)}
 .bk-t em{font:700 .88rem "Bricolage Grotesque";color:var(--teal);font-style:normal;margin-top:2px}
 .bk-soon{opacity:.75}.bk-t .soon{align-self:flex-start;margin-top:4px}
 @media (max-width:980px){.bk-grid{grid-template-columns:repeat(2,1fr)}}
+.etk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:30px}
+.etk{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.etk:hover{transform:translateY(-4px);box-shadow:0 14px 28px -16px rgba(29,42,42,.4)}
+.etk-img{position:relative;background:var(--paper2);aspect-ratio:1.414/1;overflow:hidden;border-bottom:1.5px solid var(--line)}
+.etk-img img{width:100%;height:100%;object-fit:cover;display:block}
+.etk-img .tag{position:absolute;top:12px;right:12px;border:1.5px solid var(--ink)}
+.etk-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.etk-b small{font:600 .78rem "Bricolage Grotesque";color:var(--clay)}
+.etk-b h3{font-size:1.15rem}.etk-b p{font-size:.9rem;color:var(--muted);line-height:1.45;flex:1}
+.etk-b .btn{align-self:flex-start;margin-top:6px}
+@media (max-width:980px){.etk-grid{grid-template-columns:repeat(2,1fr)}}@media (max-width:600px){.etk-grid{grid-template-columns:1fr}}
 footer{padding:40px 0 50px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:40px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .foot a{text-decoration:none;margin-right:14px}.foot a:hover{color:var(--clay)}
@@ -273,6 +284,7 @@ footer{padding:40px 0 50px;color:var(--muted);font-size:.9rem;border-top:1px sol
       </div>
       <a href="#bay-oz" data-r="bay-oz">🦉 Bay Öz</a>
       <a href="soru-robotu/" data-r="soru-robotu">Soru Robotu</a>
+      <a href="#etkinlikler" data-r="etkinlikler">Etkinlikler</a>
       <a href="#ogretmen-evraklari" data-r="ogretmen-evraklari">Öğretmen Evrakları</a>
       <a href="#bep-sinavlari" data-r="bep-sinavlari">BEP Sınavları</a>
     </nav>
@@ -306,6 +318,7 @@ footer{padding:40px 0 50px;color:var(--muted);font-size:.9rem;border-top:1px sol
       <h2 class="h2">Öğrenciler ve öğretmenler için</h2>
       <div class="tiles">
         <a class="tile dark" href="soru-robotu/"><span class="ico">🤖</span><h3>Soru Robotu</h3><p>5, 6 ve 7. sınıf soru havuzundan senaryolara uygun yazılı sınavı birkaç tıkla oluştur.</p><span class="go">Test oluştur →</span></a>
+        <a class="tile" href="#etkinlikler"><span class="ico">✂️</span><h3>Etkinlikler</h3><p>Boya, kes, katla, yap: maketler ve sınıfta yapılacak uygulamalı etkinlikler.</p><span class="go">Etkinliklere git →</span></a>
         <a class="tile" href="#ogretmen-evraklari"><span class="ico">🗂️</span><h3>Öğretmen Evrakları</h3><p>Yıllık planlar, zümre tutanakları, kulüp evrakları ve daha fazlası.</p><span class="go">Evraklara git →</span></a>
         <a class="tile" href="#bep-sinavlari"><span class="ico">🧩</span><h3>BEP Sınavları</h3><p>Bireyselleştirilmiş eğitim programına uygun, sadeleştirilmiş sınavlar.</p><span class="go">Sınavlara git →</span></a>
       </div>
@@ -374,6 +387,19 @@ footer{padding:40px 0 50px;color:var(--muted);font-size:.9rem;border-top:1px sol
     </div>
     <div id="rOut"><div class="empty-robot"><div class="big">🧪</div><p>Ayarlarını seç ve <b>Soruları üret</b>'e bas.</p></div></div>
   </div></section>
+</div>
+
+<!-- ETKİNLİKLER -->
+<div class="view" id="v-etkinlikler">
+  <div class="phead"><div class="wrap">
+    <div class="crumbs"><a href="#">Ana sayfa</a> / Etkinlikler</div>
+    <h1 class="h2">✂️ Etkinlikler</h1>
+    <p class="sub">Boya, kes, katla, yap. Maketler ve sınıfta yapılacak uygulamalı etkinlikler; yazdır, dağıt, birlikte üret.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="chips" id="etkChips"></div>
+    <div class="etk-grid" id="etkGrid"></div>
+  </div>
 </div>
 
 <!-- ÖĞRETMEN EVRAKLARI -->
@@ -554,6 +580,14 @@ function filtered(chipsSel,gridSel,cats,data,card){
     document.querySelector(gridSel).innerHTML=data.filter(d=>cur=="Tümü"||d.cat==cur).map(card).join("");
   };draw();
 }
+/* etkinlikler */
+// Yeni etkinlik: [sınıf, "Başlık", "Öğrenme alanı · kazanım", "Kısa açıklama", "etkinlik/dosya.pdf", "etkinlik/onizleme.jpg", "Tür"]
+const ETKINLIK=[
+ [5,"Çatalhöyük Evi Maketi","Ortak Mirasımız · SB.5.3.2","Çatalhöyük evini boya, kes, katla; içine aileyi ve eşyaları yerleştir. \"Demek ki\" kartlarıyla o dönemin yaşamını keşfet. Öğretmen sayfası ve ders akışı dahil.","etkinlik/5-sinif-catalhoyuk-evi-maketi.pdf","etkinlik/5-sinif-catalhoyuk-evi-maketi.jpg","Maket"]
+];
+filtered("#etkChips","#etkGrid",["5. Sınıf","6. Sınıf","7. Sınıf","8. Sınıf"],ETKINLIK.map(e=>({cat:e[0]+". Sınıf",g:e[0],t:e[1],k:e[2],p:e[3],h:e[4],img:e[5],tur:e[6]})),
+  d=>`<a class="etk" href="${d.h}" target="_blank" rel="noopener"><div class="etk-img"><img src="${d.img}" alt="${d.t} önizleme" loading="lazy"><span class="tag" style="background:${GRADES[d.g].color}">${d.cat}</span></div><div class="etk-b"><small>${d.tur} · ${d.k}</small><h3>${d.t}</h3><p>${d.p}</p><span class="btn sm primary">PDF'i aç · yazdır</span></div></a>`);
+if(!ETKINLIK.length)$("#etkGrid").innerHTML='<div class="info">Etkinlikler yakında burada.</div>';
 filtered("#docChips","#docs",["Planlar","Zümre","Kulüp","Ölçme","Diğer"],DOCS.map(d=>({cat:d[0],t:d[1],p:d[2],f:d[3]})),
   d=>`<div class="card"><span class="tag" style="align-self:flex-start">${d.cat}</span><h3>${d.t}</h3><p>${d.p}</p><div class="row"><span class="tag">${d.f}</span>${soon}</div></div>`);
 filtered("#bepChips","#beps",["5. Sınıf","6. Sınıf","7. Sınıf","8. Sınıf","Formlar"],BEP.map(b=>({cat:b[0]?b[0]+". Sınıf":"Formlar",t:b[1],p:b[2],g:b[0]})),

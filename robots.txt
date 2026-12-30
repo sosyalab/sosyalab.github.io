@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /konu/
 Disallow: /yazili/
+Disallow: /etkinlik/
